@@ -34,6 +34,19 @@ Search **30,000+ catalog records**, explore **Rootcastle Originals**, and instal
 
 ---
 
+
+## Try an engineering check before you install
+
+**One sensor reading arrives late. Why does the dashboard show three?**
+
+Run the [offline telemetry replay](examples/telemetry-replay/) from a clone of this repository:
+
+```sh
+python3 examples/telemetry-replay/replay.py
+```
+
+A naive counter puts three arrivals into the wrong minute. The reference replay puts the real event in the right minute, ignores the retry, and quarantines the bad timestamp. Replay the same input and nothing changes. No API key, model, or hardware required. This is a synthetic example from the [REI Skills telemetry guide](https://skills.rootcastle.com/wiki/telemetry-event-time/), not a production benchmark.
+
 ## Find and Install Skills
 
 | Where to start | What you can do |
